@@ -51,7 +51,9 @@ export default function Register() {
     try {
       setSubmitting(true);
       await register({ name: name.trim(), email: email.trim(), password });
-      navigate('/dashboard');
+      navigate('/login', {
+        state: { message: 'Account created successfully! Please log in.' },
+      });
     } catch (err) {
       const message =
         err.response?.data?.message || 'Registration failed. Please try again.';

@@ -85,13 +85,10 @@ async function register(req, res) {
       password: hashedPassword,
     });
 
-    // 5. Generate JWT and attach it as an HttpOnly cookie
-    const token = createToken(user._id);
-    res.cookie('token', token, getCookieOptions());
-
+    // Do not auto-login on register — user will log in on the Login page
     return res.status(201).json({
       success: true,
-      message: 'Account created successfully.',
+      message: 'Account created successfully. Please log in.',
       user: formatUser(user),
     });
   } catch (error) {

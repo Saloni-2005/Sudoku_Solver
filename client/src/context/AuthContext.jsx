@@ -32,7 +32,6 @@ export function AuthProvider({ children }) {
 
   async function register(formData) {
     const data = await registerUser(formData);
-    setUser(data.user);
     return data;
   }
 
